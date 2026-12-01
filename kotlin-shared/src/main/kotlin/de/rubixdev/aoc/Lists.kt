@@ -1,9 +1,19 @@
 package de.rubixdev.aoc
 
+import kotlin.experimental.ExperimentalTypeInference
+
 fun Iterable<Int>.product() = fold(1) { acc, e -> acc * e }
 fun Sequence<Int>.product() = fold(1) { acc, e -> acc * e }
 fun Iterable<Long>.product() = fold(1L) { acc, e -> acc * e }
 fun Sequence<Long>.product() = fold(1L) { acc, e -> acc * e }
+
+@OptIn(ExperimentalTypeInference::class)
+@OverloadResolutionByLambdaReturnType
+fun <T> Iterable<T>.productOf(selector: (T) -> Int) = fold(1) { acc, e -> acc * selector(e) }
+
+@OptIn(ExperimentalTypeInference::class)
+@OverloadResolutionByLambdaReturnType
+fun <T> Iterable<T>.productOf(selector: (T) -> Long) = fold(1L) { acc, e -> acc * selector(e) }
 
 operator fun <T> List<T>.component6(): T = get(5)
 
