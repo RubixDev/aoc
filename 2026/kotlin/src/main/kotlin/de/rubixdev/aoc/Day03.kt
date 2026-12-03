@@ -18,11 +18,13 @@ fun day3(input: String): Day = sequence {
 }
 
 private fun List<List<*>>.allSquares() = indices
-    .drop(1).map { it - 1 } // IntRanges don't have dropLast
+    .asSequence()
+    .take(size - 1)
     .flatMap { y ->
         first()
             .indices
-            .drop(1).map { it - 1 }
+            .asSequence()
+            .take(size - 1)
             .flatMap { x ->
                 generateSequence(1) { it + 1 }
                     .map { (x by y) to ((x + it) by (y + it)) }
