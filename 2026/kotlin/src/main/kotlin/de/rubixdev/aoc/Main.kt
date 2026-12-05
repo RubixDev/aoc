@@ -6,6 +6,7 @@ private val DAYS: Days =
         ::day2 to 2,
         ::day3 to 3,
         ::day4 to 4,
+        ::day5 to 5,
     )
 
 fun main() = runDays(DAYS, 2026)
